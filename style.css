@@ -2,37 +2,45 @@
 body { margin: 0; background: #f4f6f9; color: #1f2937; }
 header {
   display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 18px; background: #1e3a8a; color: white;
-    }
-    header h1 { margin: 0; font-size: 1.25rem; }
-    header small { font-size: 0.75rem; color: #bfdbfe; display: block; margin-top: 2px; }
-    .badge { padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
-    .online { background: #10b981; color: #064e3b; }
-    .offline { background: #f59e0b; color: #78350f; }
-    main { padding: 16px; max-width: 600px; margin: auto; }
-    .card {
-      background: white; padding: 16px; border-radius: 12px;
-        margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-        }
-        h2 { margin-top: 0; font-size: 1.1rem; color: #1e3a8a; }
-        select, textarea {
-          width: 100%; padding: 10px; border-radius: 8px;
-            border: 1px solid #cbd5e1; font-size: 1rem; margin-bottom: 10px;
-            }
-            .lesson-box {
-              background: #eff6ff; padding: 12px; border-radius: 8px;
-                border-left: 4px solid #2563eb; line-height: 1.5; font-size: 0.95rem;
-                }
-                button {
-                  width: 100%; padding: 12px; margin-top: 10px; border: none;
-                    border-radius: 8px; background: #2563eb; color: white; font-size: 1rem; font-weight: 600;
-                    }
-                    .secondary-btn { background: #0f766e; }
-                    .option-btn {
-                      background: #e2e8f0; color: #1e293b; text-align: left;
-                        font-weight: 500; margin-top: 8px;
-                        }
-                        .feedback { font-weight: 600; margin-top: 10px; }
-                        ul { padding-left: 18px; margin-top: 12px; }
-                        li { margin-bottom: 8px; font-size: 0.95rem; }
-                        
+  padding: 14px 16px; background: #1e3a8a; color: white;
+}
+header h1 { margin: 0; font-size: 1.2rem; }
+header small { font-size: 0.72rem; color: #bfdbfe; display: block; margin-top: 2px; }
+.header-controls { display: flex; align-items: center; gap: 8px; }
+.lang-btn {
+  width: auto; margin: 0; padding: 5px 10px; font-size: 0.82rem;
+  background: #3b82f6; border: 1px solid #93c5fd; border-radius: 6px; color: white;
+}
+.badge { padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.online { background: #10b981; color: #064e3b; }
+.offline { background: #f59e0b; color: #78350f; }
+main { padding: 16px; max-width: 600px; margin: auto; }
+.card {
+  background: white; padding: 16px; border-radius: 12px;
+  margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+h2 { margin-top: 0; font-size: 1.08rem; color: #1e3a8a; }
+select, textarea {
+  width: 100%; padding: 10px; border-radius: 8px;
+  border: 1px solid #cbd5e1; font-size: 1rem; margin-bottom: 10px;
+}
+.lesson-box {
+  background: #eff6ff; padding: 12px; border-radius: 8px;
+  border-left: 4px solid #2563eb; line-height: 1.55; font-size: 0.95rem;
+}
+button {
+  width: 100%; padding: 12px; margin-top: 8px; border: none;
+  border-radius: 8px; background: #2563eb; color: white; font-size: 1rem; font-weight: 600;
+}
+.secondary-btn { background: #0f766e; }
+.option-btn {
+  background: #e2e8f0; color: #1e293b; text-align: left;
+  font-weight: 500; margin-top: 8px;
+}
+.feedback { font-weight: 600; margin-top: 10px; }
+ul { padding-left: 18px; margin-top: 12px; }
+li { margin-bottom: 12px; font-size: 0.92rem; line-height: 1.45; }
+.ai-reply {
+  display: block; margin-top: 4px; padding: 8px;
+  background: #f0fdf4; border-left: 3px solid #16a34a; border-radius: 4px; color: #14532d;
+}

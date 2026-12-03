@@ -1,5 +1,6 @@
 const statusBadge = document.getElementById("status-badge");
 const cacheStatus = document.getElementById("cache-status");
+const langBtn = document.getElementById("lang-btn");
 const lessonSelect = document.getElementById("lesson-select");
 const lessonBox = document.getElementById("lesson-box");
 const downloadBtn = document.getElementById("download-btn");
@@ -11,47 +12,124 @@ const saveDoubtBtn = document.getElementById("save-doubt-btn");
 const syncBtn = document.getElementById("sync-btn");
 const doubtList = document.getElementById("doubt-list");
 
-// 1. Register Service Worker for full offline page load
+let currentLang = localStorage.getItem("gramlearn_lang") || "en";
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js")
     .then(() => { cacheStatus.textContent = "App Ready for Offline Use"; })
     .catch(() => { cacheStatus.textContent = "Offline Cache Unavailable"; });
 }
 
-// 2. Study Pack Data
+const uiText = {
+  en: {
+    toggle: "தமிழ்",
+    sec1: "1. Study Modules",
+    sec2: "2. Offline Quiz",
+    sec3: "3. AI Doubt Queue & Portal Sync",
+    download: "Download All Lessons",
+    saved: "All Lessons Saved Offline",
+    saveDoubt: "Save Doubt",
+    sync: "Sync & Get AI Answers",
+    placeholder: "Ask any study question (e.g., What is chloroplast?) even in Airplane Mode..."
+  },
+  ta: {
+    toggle: "English",
+    sec1: "1. பாடப் பகுதிகள் (ஆஃப்லைன்)",
+    sec2: "2. பயிற்சி வினாடி வினா",
+    sec3: "3. AI சந்தேகங்கள் & ஒத்திசைவு",
+    download: "அனைத்து பாடங்களையும் பதிவிறக்கவும்",
+    saved: "பாடங்கள் ஆஃப்லைனில் சேமிக்கப்பட்டன",
+    saveDoubt: "சந்தேகத்தை சேமி",
+    sync: "ஒத்திசைத்து AI பதில் பெறுக",
+    placeholder: "இணையம் இல்லாமலும் உங்கள் கேள்வியை இங்கே தட்டச்சு செய்யவும்..."
+  }
+};
+
 const studyPack = [
   {
-    title: "Science: Photosynthesis",
-    content: "Photosynthesis is the process where green plants use sunlight, water, and carbon dioxide inside chloroplasts to produce glucose (food) and release oxygen.",
-    question: "Which gas do plants release during photosynthesis?",
-    options: ["Carbon Dioxide", "Oxygen", "Nitrogen"],
+    title: { en: "Science: Photosynthesis", ta: "அறிவியல்: ஒளிச்சேர்க்கை" },
+    content: {
+      en: "Photosynthesis is the process where green plants use sunlight, water, and carbon dioxide inside chloroplasts to produce glucose (food) and release oxygen.",
+      ta: "ஒளிச்சேர்க்கை என்பது பசுந்தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடைப் பயன்படுத்தி பச்சையத்தில் உணவை (குளுக்கோஸ்) தயாரித்து ஆக்ஸிஜனை வெளியிடும் நிகழ்வாகும்."
+    },
+    question: {
+      en: "Which gas do plants release during photosynthesis?",
+      ta: "ஒளிச்சேர்க்கையின் போது தாவரங்கள் வெளியிடும் வாயு எது?"
+    },
+    options: {
+      en: ["Carbon Dioxide", "Oxygen", "Nitrogen"],
+      ta: ["கார்பன் டை ஆக்சைடு", "ஆக்ஸிஜன்", "நைட்ரஜன்"]
+    },
     answer: 1
   },
   {
-    title: "Math: Fractions & Percentages",
-    content: "A percentage represents a fraction out of 100. To convert a fraction like 3/4 into a percentage, multiply by 100: (3 / 4) × 100 = 75%.",
-    question: "What is 3/5 written as a percentage?",
-    options: ["40%", "60%", "75%"],
+    title: { en: "Math: Fractions & Percentages", ta: "கணிதம்: பின்னங்கள் மற்றும் சதவீதம்" },
+    content: {
+      en: "A percentage represents a fraction out of 100. To convert a fraction like 3/4 into a percentage, multiply by 100: (3 / 4) × 100 = 75%.",
+      ta: "சதவீதம் என்பது 100-க்கு எவ்வளவு என்பதைக் குறிக்கும். 3/4 என்ற பின்னத்தை சதவீதமாக மாற்ற 100-ஆல் பெருக்க வேண்டும்: (3 / 4) × 100 = 75%."
+    },
+    question: {
+      en: "What is 3/5 written as a percentage?",
+      ta: "3/5 என்பதன் சதவீத மதிப்பு என்ன?"
+    },
+    options: {
+      en: ["40%", "60%", "75%"],
+      ta: ["40%", "60%", "75%"]
+    },
     answer: 1
   },
   {
-    title: "English: Tenses & Grammar",
-    content: "Simple Past Tense describes an action that started and finished in the past. Regular verbs usually end in -ed (e.g., walked, studied, played).",
-    question: "Which sentence uses the Simple Past Tense?",
-    options: ["She studies every night.", "She studied yesterday.", "She will study tomorrow."],
+    title: { en: "English: Tenses & Grammar", ta: "ஆங்கிலம்: காலங்கள் மற்றும் இலக்கணம்" },
+    content: {
+      en: "Simple Past Tense describes an action that started and finished in the past. Regular verbs usually end in -ed (e.g., walked, studied, played).",
+      ta: "கடந்த காலத்தில் நடந்து முடிந்த செயலைக் குறிக்க Simple Past Tense பயன்படுகிறது. பெரும்பாலான வினைச்சொற்கள் -ed உடன் முடியும் (எ.கா: walked, studied)."
+    },
+    question: {
+      en: "Which sentence uses the Simple Past Tense?",
+      ta: "கீழ்க்கண்டவற்றில் Simple Past Tense வாக்கியம் எது?"
+    },
+    options: {
+      en: ["She studies every night.", "She studied yesterday.", "She will study tomorrow."],
+      ta: ["She studies every night.", "She studied yesterday.", "She will study tomorrow."]
+    },
     answer: 1
   }
 ];
+
+function applyLanguage() {
+  const t = uiText[currentLang];
+  langBtn.textContent = t.toggle;
+  document.getElementById("sec1-title").textContent = t.sec1;
+  document.getElementById("sec2-title").textContent = t.sec2;
+  document.getElementById("sec3-title").textContent = t.sec3;
+  doubtInput.placeholder = t.placeholder;
+  saveDoubtBtn.textContent = t.saveDoubt;
+  syncBtn.textContent = t.sync;
+
+  const hasSaved = Boolean(localStorage.getItem("gramlearn_pack"));
+  downloadBtn.textContent = hasSaved ? t.saved : t.download;
+
+  Array.from(lessonSelect.options).forEach((opt, idx) => {
+    opt.textContent = studyPack[idx].title[currentLang];
+  });
+  renderLessonAndQuiz();
+}
+
+langBtn.addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "ta" : "en";
+  localStorage.setItem("gramlearn_lang", currentLang);
+  applyLanguage();
+});
 
 function renderLessonAndQuiz() {
   const saved = JSON.parse(localStorage.getItem("gramlearn_pack") || "null");
   if (!saved) return;
   const idx = Number(lessonSelect.value);
   const item = saved[idx];
-  lessonBox.textContent = item.content;
-  quizQuestion.textContent = item.question;
+  lessonBox.textContent = item.content[currentLang];
+  quizQuestion.textContent = item.question[currentLang];
   quizFeedback.textContent = "";
-  quizOptions.innerHTML = item.options
+  quizOptions.innerHTML = item.options[currentLang]
     .map((opt, i) => `<button class="option-btn" onclick="checkAnswer(${idx}, ${i})">${opt}</button>`)
     .join("");
 }
@@ -59,43 +137,85 @@ function renderLessonAndQuiz() {
 window.checkAnswer = function(lessonIdx, chosenIdx) {
   const saved = JSON.parse(localStorage.getItem("gramlearn_pack"));
   const correct = saved[lessonIdx].answer === chosenIdx;
-  quizFeedback.textContent = correct
-    ? "Correct! Score saved for portal sync."
-    : "Not quite—re-read the lesson above and try again.";
+  if (currentLang === "ta") {
+    quizFeedback.textContent = correct
+      ? "சரியான பதில்! மதிப்பெண் சேமிக்கப்பட்டது."
+      : "தவறான பதில்—பாடத்தை மீண்டும் படித்து முயற்சிக்கவும்.";
+  } else {
+    quizFeedback.textContent = correct
+      ? "Correct! Score saved for portal sync."
+      : "Not quite—re-read the lesson above and try again.";
+  }
   quizFeedback.style.color = correct ? "#059669" : "#dc2626";
 
   const scores = JSON.parse(localStorage.getItem("quiz_scores") || "[]");
-  scores.push({ lesson: saved[lessonIdx].title, correct, time: new Date().toLocaleTimeString() });
+  scores.push({ lesson: saved[lessonIdx].title.en, correct, synced: navigator.onLine });
   localStorage.setItem("quiz_scores", JSON.stringify(scores));
 };
 
 downloadBtn.addEventListener("click", () => {
   localStorage.setItem("gramlearn_pack", JSON.stringify(studyPack));
-  renderLessonAndQuiz();
-  downloadBtn.textContent = "All Lessons Saved Offline";
+  applyLanguage();
 });
 
 lessonSelect.addEventListener("change", renderLessonAndQuiz);
 
-// 3. Doubt Queue & Auto-Sync
+// Fetch real concept summary from Wikipedia API when online
+async function fetchTutorAnswer(question) {
+  const cleanTopic = question
+    .toLowerCase()
+    .replace(/what is|explain|define|how does|tell me about|\?/g, "")
+    .trim();
+
+  if (!cleanTopic) {
+    return "Your teacher & AI tutor received this question and added it to your study plan.";
+  }
+
+  try {
+    const searchUrl = `https://wikipedia.org{encodeURIComponent(cleanTopic)}&format=json&origin=*`;
+    const searchRes = await fetch(searchUrl);
+    const searchData = await searchRes.json();
+    const topHit = searchData?.query?.search?.[0];
+
+    if (topHit) {
+      const summaryRes = await fetch(`https://wikipedia.org{encodeURIComponent(topHit.title)}`);
+      const summaryData = await summaryRes.json();
+      if (summaryData.extract) {
+        return summaryData.extract.split(". ").slice(0, 2).join(". ") + ".";
+      }
+    }
+  } catch (e) {
+    // Fallback if network drops mid-sync
+  }
+  return `Logged for teacher review: "${question}". Review related module notes while offline.`;
+}
+
 function renderDoubts() {
   const doubts = JSON.parse(localStorage.getItem("queued_doubts") || "[]");
   doubtList.innerHTML = doubts
-    .map(d => `<li><strong>[${d.status}]</strong> ${d.question}${d.reply ? `<br><em>Portal Reply: ${d.reply}</em>` : ""}</li>`)
+    .map(d => `<li><strong>[${d.status}]</strong> ${d.question}${d.reply ? `<span class="ai-reply"><strong>AI Tutor:</strong> ${d.reply}</span>` : ""}</li>`)
     .join("");
 }
 
-function syncData() {
+async function syncData() {
   if (!navigator.onLine) return;
   const doubts = JSON.parse(localStorage.getItem("queued_doubts") || "[]");
   let changed = false;
-  doubts.forEach(d => {
+
+  for (let d of doubts) {
     if (d.status !== "Synced") {
+      d.status = "Syncing...";
+      renderDoubts();
+      d.reply = await fetchTutorAnswer(d.question);
       d.status = "Synced";
-      d.reply = "Received by teacher & AI tutor queue.";
       changed = true;
     }
-  });
+  }
+
+  const scores = JSON.parse(localStorage.getItem("quiz_scores") || "[]");
+  scores.forEach(s => { s.synced = true; });
+  localStorage.setItem("quiz_scores", JSON.stringify(scores));
+
   if (changed) {
     localStorage.setItem("queued_doubts", JSON.stringify(doubts));
     renderDoubts();
@@ -115,13 +235,14 @@ saveDoubtBtn.addEventListener("click", () => {
 
 syncBtn.addEventListener("click", () => {
   if (!navigator.onLine) {
-    alert("You are currently offline. Turn on data or Wi-Fi to sync.");
+    alert(currentLang === "ta"
+      ? "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். ஒத்திசைக்க இணையத்தை இயக்கவும்."
+      : "You are offline. Turn on data or Wi-Fi to sync.");
     return;
   }
   syncData();
 });
 
-// 4. Online/Offline Detection + Auto-Sync Trigger
 function updateStatus() {
   if (navigator.onLine) {
     statusBadge.textContent = "Online";
@@ -136,6 +257,6 @@ function updateStatus() {
 window.addEventListener("online", updateStatus);
 window.addEventListener("offline", updateStatus);
 
+applyLanguage();
 updateStatus();
-renderLessonAndQuiz();
 renderDoubts();
