@@ -1,33 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>GramLearn - Offline Study & Sync</title>
-        <link rel="stylesheet" href="style.css" />
-        </head>
-        <body>
-          <header>
-              <h1>GramLearn</h1>
-                  <span id="status-badge" class="badge online">Online</span>
-                    </header>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramLearn - Offline Study & Sync</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GramLearn</h1>
+      <small id="cache-status">Checking offline cache...</small>
+    </div>
+    <span id="status-badge" class="badge online">Online</span>
+  </header>
 
-                      <main>
-                          <section class="card">
-                                <h2>1. Study Modules (Saved Offline)</h2>
-                                      <p id="lesson-text">Tap below to download today's Science lesson for offline reading.</p>
-                                            <button id="download-btn">Download Lesson Pack</button>
-                                                </section>
+  <main>
+    <!-- Section 1: Offline Lesson Pack -->
+    <section class="card">
+      <h2>1. Study Modules</h2>
+      <select id="lesson-select">
+        <option value="0">Science: Photosynthesis</option>
+        <option value="1">Math: Fractions & Percentages</option>
+        <option value="2">English: Tenses & Grammar</option>
+      </select>
+      <div id="lesson-box" class="lesson-box">
+        Tap "Download All Lessons" while online to save all subjects to your phone.
+      </div>
+      <button id="download-btn">Download All Lessons</button>
+    </section>
 
-                                                    <section class="card">
-                                                          <h2>2. Offline Doubt Queue</h2>
-                                                                <textarea id="doubt-input" rows="3" placeholder="Type a study question even without internet..."></textarea>
-                                                                      <button id="save-doubt-btn">Save Doubt</button>
-                                                                            <ul id="doubt-list"></ul>
-                                                                                </section>
-                                                                                  </main>
+    <!-- Section 2: Offline Practice Quiz -->
+    <section class="card">
+      <h2>2. Offline Quiz</h2>
+      <p id="quiz-question">Download lessons first to unlock the quiz.</p>
+      <div id="quiz-options"></div>
+      <p id="quiz-feedback" class="feedback"></p>
+    </section>
 
-                                                                                    <script src="app.js"></script>
-                                                                                    </body>
-                                                                                    </html>
-                                                                                    
+    <!-- Section 3: Offline Doubt Queue & Auto-Sync -->
+    <section class="card">
+      <h2>3. Doubt Queue & Sync</h2>
+      <textarea id="doubt-input" rows="2" placeholder="Ask a doubt even in Airplane Mode..."></textarea>
+      <button id="save-doubt-btn">Save Doubt</button>
+      <button id="sync-btn" class="secondary-btn">Sync Now</button>
+      <ul id="doubt-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
