@@ -272,4 +272,3 @@ window.addEventListener("offline", updateStatus);
 applyLanguage();
 updateStatus();
 renderDoubts();
-EOF
