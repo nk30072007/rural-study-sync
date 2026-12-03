@@ -272,3 +272,49 @@ window.addEventListener("offline", updateStatus);
 applyLanguage();
 updateStatus();
 renderDoubts();
+
+const baseFetchTutorAnswer = fetchTutorAnswer;
+fetchTutorAnswer = async function(question) {
+  const q = question.trim();
+  const qLower = q.toLowerCase();
+
+  // 1. Solve percentages like "25% of 80"
+  const pctMatch = qLower.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+  if (pctMatch) {
+    const p = parseFloat(pctMatch[1]);
+    const n = parseFloat(pctMatch[2]);
+    const ans = (p / 100) * n;
+    return `Step-by-step: (${p} ÷ 100) × ${n} = ${ans}.`;
+  }
+
+  // 2. Solve simple linear equations like "2x + 4 = 10" or "3x - 6 = 9"
+  const eqMatch = qLower.replace(/\s+/g, "").match(/^(-?\d*)x([+-]\d+)=(-?\d+)$/);
+  if (eqMatch) {
+    const a = eqMatch[1] === "" || eqMatch[1] === "+" ? 1 : eqMatch[1] === "-" ? -1 : parseFloat(eqMatch[1]);
+    const b = parseFloat(eqMatch[2]);
+    const c = parseFloat(eqMatch[3]);
+    const x = (c - b) / a;
+    return `Step-by-step: Subtract ${b} from both sides → ${a}x = ${c - b}. Divide by ${a} → x = ${x}.`;
+  }
+
+  // 3. Evaluate clean arithmetic expressions like "15 * 4 + 10" or "(3/4) * 100"
+  const mathExpr = qLower.replace(/what is|calculate|solve|evaluate|=|\?/g, "").trim();
+  if (/^[0-9+\-*/().\s]+$/.test(mathExpr) && /[0-9]/.test(mathExpr) && /[+\-*/]/.test(mathExpr)) {
+    try {
+      const val = Function(`"use strict"; return (${mathExpr})`)();
+      if (typeof val === "number" && isFinite(val)) {
+        return `Answer: ${mathExpr} = ${Number(val.toFixed(4))}.`;
+      }
+    } catch (e) {}
+  }
+
+  // 4. Key school math concepts
+  if (qLower.includes("fraction")) {
+    return "A fraction (a/b) shows parts of a whole, where 'a' is the numerator and 'b' is the denominator. To convert to a percentage, multiply (a ÷ b) by 100.";
+  }
+  if (qLower.includes("pythagoras") || qLower.includes("pythagorean")) {
+    return "Pythagoras Theorem: In a right-angled triangle, a² + b² = c², where 'c' is the hypotenuse (longest side opposite the right angle).";
+  }
+
+  return await baseFetchTutorAnswer(question);
+};
