@@ -318,3 +318,25 @@ fetchTutorAnswer = async function(question) {
 
   return await baseFetchTutorAnswer(question);
 };
+
+const prevFetchTutorAnswer = fetchTutorAnswer;
+fetchTutorAnswer = async function(question) {
+  const qLower = question.toLowerCase();
+
+  // Compare two fractions like "1/2 or 2/3" or "2/5 and 5/8"
+  const fracMatches = [...qLower.matchAll(/(\d+)\s*\/\s*(\d+)/g)];
+  if (fracMatches.length >= 2 && (qLower.includes("greater") || qLower.includes("larger") || qLower.includes("bigger") || qLower.includes("smaller") || qLower.includes("compare"))) {
+    const [n1, d1] = [Number(fracMatches[0][1]), Number(fracMatches[0][2])];
+    const [n2, d2] = [Number(fracMatches[1][1]), Number(fracMatches[1][2])];
+    const v1 = n1 / d1;
+    const v2 = n2 / d2;
+    const f1 = `${n1}/${d1}`;
+    const f2 = `${n2}/${d2}`;
+    if (v1 === v2) return `${f1} and ${f2} are equal (${v1.toFixed(3)}).`;
+    const bigger = v1 > v2 ? f1 : f2;
+    const smaller = v1 > v2 ? f2 : f1;
+    return `Step-by-step: ${f1} = ${v1.toFixed(3)} and ${f2} = ${v2.toFixed(3)}. Since ${Math.max(v1, v2).toFixed(3)} > ${Math.min(v1, v2).toFixed(3)}, ${bigger} is greater than ${smaller}.`;
+  }
+
+  return await prevFetchTutorAnswer(question);
+};
