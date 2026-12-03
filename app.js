@@ -1,4 +1,4 @@
-cat << 'EOF' > app.js
+
 const statusBadge = document.getElementById("status-badge");
 const cacheStatus = document.getElementById("cache-status");
 const langBtn = document.getElementById("lang-btn");
@@ -96,9 +96,8 @@ const studyPack = [
     answer: 1
   }
 ];
-EOF
 
-cat << 'EOF' >> app.js
+
 function applyLanguage() {
   const t = uiText[currentLang];
   langBtn.textContent = t.toggle;
