@@ -1,4 +1,4 @@
-const CACHE_NAME = "gramlearn-v2";
+const CACHE_NAME = "gramlearn-v3";
 const ASSETS = [
   "./",
   "./index.html",
