@@ -3,51 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GramLearn - Offline Study & Sync</title>
+  <title>GramLearn - Offline Rural Study Sync</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
 </head>
 <body>
-  <header>
-    <div>
-      <h1>GramLearn</h1>
-      <small id="cache-status">Checking offline cache...</small>
-    </div>
-    <div class="header-controls">
-      <button id="lang-btn" class="lang-btn">தமிழ்</button>
-      <span id="status-badge" class="badge online">Online</span>
+  <header class="app-header">
+    <h1>GramLearn</h1>
+    <p id="status-badge" class="badge">App Ready for Offline Use</p>
+    <div class="lang-bar">
+      <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">English</button>
+      <button id="lang-ta" class="lang-btn" onclick="setLanguage('ta')">தமிழ் (Tamil)</button>
     </div>
   </header>
 
-  <main>
-    <!-- Section 1: Bilingual Offline Lessons -->
+  <main class="container">
+    <!-- Offline Lesson Modules -->
     <section class="card">
-      <h2 id="sec1-title">1. Study Modules</h2>
-      <select id="lesson-select">
-        <option value="0">Science: Photosynthesis</option>
-        <option value="1">Math: Fractions & Percentages</option>
-        <option value="2">English: Tenses & Grammar</option>
-      </select>
-      <div id="lesson-box" class="lesson-box">
-        Tap "Download All Lessons" while online to save all subjects to your phone.
+      <h2 data-i18n="lessonsTitle">Offline Study Modules</h2>
+      <div class="lesson-tabs">
+        <button class="tab-btn active" onclick="selectLesson('science', this)">Science</button>
+        <button class="tab-btn" onclick="selectLesson('math', this)">Math</button>
+        <button class="tab-btn" onclick="selectLesson('english', this)">English</button>
       </div>
-      <button id="download-btn">Download All Lessons</button>
+      <div id="lesson-content" class="lesson-box">
+        <h3>Photosynthesis & Plant Leaves</h3>
+        <p>Green plants use sunlight, water, and carbon dioxide inside chloroplasts to make glucose (food) and release oxygen. Lotus leaves have a microscopic waxy coating that repels water.</p>
+      </div>
+      <button class="primary-btn" onclick="saveCurrentLesson()" data-i18n="saveLessonBtn">Download Module for Offline</button>
     </section>
 
-    <!-- Section 2: Offline Practice Quiz -->
+    <!-- Quick Offline Quiz -->
     <section class="card">
-      <h2 id="sec2-title">2. Offline Quiz</h2>
-      <p id="quiz-question">Download lessons first to unlock the quiz.</p>
-      <div id="quiz-options"></div>
-      <p id="quiz-feedback" class="feedback"></p>
+      <h2 data-i18n="quizTitle">Quick Offline Check</h2>
+      <p id="quiz-question">Which plant part makes food using sunlight?</p>
+      <div id="quiz-options" class="quiz-options">
+        <button onclick="submitQuiz(true)">Leaf (Chloroplast)</button>
+        <button onclick="submitQuiz(false)">Root Hair</button>
+        <button onclick="submitQuiz(false)">Stem Bark</button>
+      </div>
+      <p id="quiz-feedback" class="feedback-text"></p>
     </section>
 
-    <!-- Section 3: AI Doubt Queue & Portal Sync -->
+    <!-- Offline Doubt Queue & AI Tutor -->
     <section class="card">
-      <h2 id="sec3-title">3. AI Doubt Queue & Portal Sync</h2>
-      <textarea id="doubt-input" rows="2" placeholder="Ask any study question (e.g., What is chloroplast?) even in Airplane Mode..."></textarea>
-      <button id="save-doubt-btn">Save Doubt</button>
-      <button id="sync-btn" class="secondary-btn">Sync & Get AI Answers</button>
-      <ul id="doubt-list"></ul>
+      <h2 data-i18n="doubtTitle">Ask AI Tutor (Works Offline)</h2>
+      <p class="hint-text" data-i18n="doubtHint">Questions asked in Airplane Mode auto-sync when internet returns.</p>
+      <div class="input-group">
+        <input type="text" id="doubt-input" placeholder="e.g., Which is greater? 2/5 or 5/8" />
+        <button class="primary-btn" onclick="addDoubt()" data-i18n="askBtn">Submit Doubt</button>
+      </div>
+      <ul id="doubt-list" class="doubt-list"></ul>
+    </section>
+
+    <!-- Student & Teacher Sync Dashboard -->
+    <section class="card dashboard-card">
+      <h2 data-i18n="dashTitle">Student & Teacher Sync Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-lessons">3</span>
+          <span class="stat-label" data-i18n="statLessons">Lessons Cached</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-score">0%</span>
+          <span class="stat-label" data-i18n="statScore">Offline Quiz Score</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="stat-doubts">0/0</span>
+          <span class="stat-label" data-i18n="statDoubts">Doubts Synced</span>
+        </div>
+      </div>
+      <p class="sync-meta" id="last-sync-text">Last Teacher Portal Sync: Ready</p>
+      <button class="reset-btn" onclick="resetDemoData()">Reset Demo Data (For Judges)</button>
     </section>
   </main>
 
